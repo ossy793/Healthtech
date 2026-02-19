@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 
-from database import create_tables
+from backend.database import create_tables
 from routes import triage, hospitals, voice, health_info, users
 
 
