@@ -1,0 +1,158 @@
+═══════════════════════════════════════════════════════════════
+  HealthBridge — RUN INSTRUCTIONS
+  AI-Powered Rural Health Assistant
+═══════════════════════════════════════════════════════════════
+
+REQUIREMENTS
+────────────
+• Python 3.10 or newer
+• A modern web browser (Chrome or Edge recommended for voice input)
+• Internet connection (for AI analysis and map tiles)
+• Free Gemini API key from https://aistudio.google.com/
+
+NO DOCKER REQUIRED. NO EXTRA SERVICES NEEDED.
+The database is SQLite — it creates automatically on first run.
+
+═══════════════════════════════════════════════════════════════
+STEP 1 — Set up the backend
+═══════════════════════════════════════════════════════════════
+
+Open a terminal (Command Prompt / PowerShell / Terminal)
+
+  cd rural-health-assistant/backend
+
+  # Create virtual environment
+  python -m venv venv
+
+  # Activate it:
+  # Windows CMD:        venv\Scripts\activate.bat
+  # Windows PowerShell: venv\Scripts\Activate.ps1
+  # Mac / Linux:        source venv/bin/activate
+
+  # Install all dependencies
+  pip install -r requirements.txt
+
+═══════════════════════════════════════════════════════════════
+STEP 2 — Add your Gemini API key
+═══════════════════════════════════════════════════════════════
+
+Get a free key at: https://aistudio.google.com/
+
+  Windows CMD:
+    set GEMINI_API_KEY=your_key_here
+
+  Windows PowerShell:
+    $env:GEMINI_API_KEY="your_key_here"
+
+  Mac / Linux:
+    export GEMINI_API_KEY=your_key_here
+
+NOTE: Without the API key the app still works —
+it uses a built-in demo result so you can test everything.
+
+═══════════════════════════════════════════════════════════════
+STEP 3 — Start the backend server
+═══════════════════════════════════════════════════════════════
+
+  uvicorn main:app --reload --port 8000
+
+You should see:
+  INFO: Uvicorn running on http://127.0.0.1:8000
+  INFO: [Hospital Seed] Inserted 30 hospitals from CSV.
+
+API documentation: http://localhost:8000/docs
+Health check:      http://localhost:8000/ping
+
+Keep this terminal open while using the app.
+
+═══════════════════════════════════════════════════════════════
+STEP 4 — Open the frontend
+═══════════════════════════════════════════════════════════════
+
+OPTION A (simplest):
+  Open  rural-health-assistant/frontend/index.html
+  directly in Chrome or Edge.
+
+OPTION B (recommended — avoids CORS issues):
+  Open a NEW terminal window and run:
+
+    cd rural-health-assistant/frontend
+    python -m http.server 3000
+
+  Then open your browser and go to:
+    http://localhost:3000
+
+═══════════════════════════════════════════════════════════════
+OPTIONAL — Set up PostgreSQL (production only)
+═══════════════════════════════════════════════════════════════
+
+The default SQLite database requires zero setup.
+To switch to PostgreSQL:
+
+  set DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/healthbridge
+
+═══════════════════════════════════════════════════════════════
+OPTIONAL — YarnGPT for local language TTS
+═══════════════════════════════════════════════════════════════
+
+YarnGPT adds authentic Nigerian voice output in local languages.
+
+  pip install yarngpt
+  python -c "from yarngpt.server import launch; launch()"
+
+This starts a local TTS server at http://localhost:7860
+The app will use it automatically for read-aloud feature.
+
+Without YarnGPT, the app uses the browser's built-in text-to-speech.
+
+═══════════════════════════════════════════════════════════════
+PACKAGING INTO A ZIP FILE
+═══════════════════════════════════════════════════════════════
+
+Mac / Linux:
+  cd ..
+  zip -r healthbridge.zip rural-health-assistant/ \
+      --exclude "*/venv/*" \
+      --exclude "*/__pycache__/*" \
+      --exclude "*.db" \
+      --exclude "*/.git/*"
+
+Windows:
+  Right-click the rural-health-assistant folder
+  → Send to → Compressed (zipped) folder
+  Then DELETE these from the zip before submitting:
+    - backend/venv/
+    - backend/__pycache__/
+    - backend/routes/__pycache__/
+    - backend/services/__pycache__/
+    - backend/healthbridge.db
+
+═══════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+"ModuleNotFoundError" → Make sure venv is activated and pip install ran
+
+"Address already in use" → Change port:
+  uvicorn main:app --reload --port 8001
+  Then update API_BASE in frontend/app.js to http://localhost:8001
+
+"CORS error" → Serve frontend via python -m http.server (Option B above)
+
+"Voice not working" → Use Chrome or Edge browser; not Firefox
+
+"Map not loading" → Check internet connection (uses OpenStreetMap tiles)
+
+"No hospitals shown" → Click "Locate Me" button; allow location in browser
+
+═══════════════════════════════════════════════════════════════
+EMERGENCY NUMBERS (Nigeria)
+═══════════════════════════════════════════════════════════════
+
+Emergency:  112
+NEMA:       0800 CALL NEMA
+LASEMA:     112 (Lagos)
+
+⚠️ HealthBridge is health guidance only.
+   Always see a qualified doctor for proper diagnosis and treatment.
+═══════════════════════════════════════════════════════════════

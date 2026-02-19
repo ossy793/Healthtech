@@ -1,0 +1,31 @@
+name,facility_type,address,lga,state,phone_number,latitude,longitude,services,has_emergency,has_maternity,operating_hours
+Federal Medical Centre Owerri,specialist_hospital,Owerri-Onitsha Road,Owerri Municipal,Imo,+2348033001234,5.4966,7.0260,malaria;typhoid;maternity;emergency;surgery,true,true,24/7
+Imo State University Teaching Hospital,specialist_hospital,Orlu Road,Orlu,Imo,+2348055006789,5.7942,7.0340,malaria;typhoid;maternity;emergency;surgery;paediatrics,true,true,24/7
+Obiaja Primary Health Centre,primary_health_center,Obiaja Village,Oru East,Imo,+2348022001111,5.6400,7.1800,malaria;typhoid;maternity;immunisation,false,true,Mon-Sat 8am-5pm
+Nkwerre General Hospital,general_hospital,Nkwerre Town,Nkwerre,Imo,+2348011223344,5.7100,7.0900,malaria;typhoid;emergency;maternity,true,true,24/7
+Oguta District Hospital,general_hospital,Oguta Town,Oguta,Imo,+2348076543210,5.7194,6.7883,malaria;typhoid;maternity,true,true,24/7
+Abuja National Hospital,specialist_hospital,Airport Road,Abuja Municipal,FCT,+2348012345678,9.0579,7.4951,malaria;typhoid;emergency;surgery;maternity;cardiology,true,true,24/7
+Garki Hospital Abuja,general_hospital,Garki District,Abuja Municipal,FCT,+2348098765432,9.0300,7.4900,malaria;typhoid;emergency;maternity,true,true,24/7
+Kuje General Hospital,general_hospital,Kuje Town,Kuje,FCT,+2348076543211,8.8742,7.0264,malaria;typhoid;maternity;emergency,true,true,24/7
+Gwagwalada Specialist Hospital,specialist_hospital,Gwagwalada Town,Gwagwalada,FCT,+2348033009876,8.9428,7.0796,malaria;typhoid;emergency;maternity;surgery,true,true,24/7
+LUTH Lagos University Teaching Hospital,specialist_hospital,Idi-Araba,Surulere,Lagos,+2341234567890,6.5158,3.3700,malaria;typhoid;emergency;surgery;maternity;cardiology;cancer,true,true,24/7
+Lagos Island General Hospital,general_hospital,Lagos Island,Lagos Island,Lagos,+2348011000200,6.4541,3.3947,malaria;typhoid;emergency;maternity,true,true,24/7
+Ikorodu General Hospital,general_hospital,Ikorodu Road,Ikorodu,Lagos,+2348033456789,6.6194,3.5064,malaria;typhoid;maternity;emergency,true,true,24/7
+Badagry General Hospital,general_hospital,Badagry Town,Badagry,Lagos,+2348022345678,6.4207,2.8790,malaria;typhoid;maternity,false,true,Mon-Sat 7am-7pm
+University College Hospital Ibadan,specialist_hospital,Queen Elizabeth Road,Ibadan North,Oyo,+2348023456789,7.3985,3.9003,malaria;typhoid;emergency;surgery;maternity;neurology,true,true,24/7
+Adeoyo State Hospital Ibadan,general_hospital,Ring Road,Ibadan South-West,Oyo,+2348087654321,7.3696,3.8697,malaria;typhoid;maternity;paediatrics,true,true,24/7
+Saki General Hospital,general_hospital,Saki Town,Oke-Ogun,Oyo,+2348065432198,8.6697,3.3944,malaria;typhoid;maternity,false,true,Mon-Fri 8am-4pm
+Aminu Kano Teaching Hospital,specialist_hospital,Zaria Road,Kano Municipal,Kano,+2348087654300,12.0022,8.5919,malaria;typhoid;emergency;surgery;maternity;cardiology,true,true,24/7
+Muhammad Abdullahi Wase Hospital,general_hospital,Wase Road,Kano Municipal,Kano,+2348076543000,12.0060,8.5380,malaria;typhoid;maternity;emergency,true,true,24/7
+Dorayi PHC,primary_health_center,Dorayi Quarters,Gwale,Kano,+2348033101234,11.9976,8.5211,malaria;immunisation;maternity,false,true,Mon-Fri 8am-3pm
+Tsafe General Hospital,general_hospital,Tsafe Town,Tsafe,Zamfara,+2348076543212,12.5626,6.8545,malaria;typhoid;emergency,true,false,24/7
+Gusau General Hospital,general_hospital,Sultan Road,Gusau,Zamfara,+2348033456780,12.1627,6.6607,malaria;typhoid;emergency;maternity,true,true,24/7
+UNTH Enugu Teaching Hospital,specialist_hospital,Ituku-Ozalla,Nkanu West,Enugu,+2348012300001,6.3350,7.4500,malaria;typhoid;emergency;surgery;maternity,true,true,24/7
+Enugu State University Teaching Hospital,specialist_hospital,Park Lane,Enugu North,Enugu,+2348045678901,6.4581,7.5486,malaria;typhoid;emergency;maternity;surgery,true,true,24/7
+Nsukka General Hospital,general_hospital,Nsukka Town,Nsukka,Enugu,+2348023456780,6.8564,7.3956,malaria;typhoid;maternity,false,true,Mon-Sat 7am-6pm
+University of Benin Teaching Hospital,specialist_hospital,PMB 1111,Egor,Edo,+2348052345678,6.3350,5.6037,malaria;typhoid;emergency;surgery;maternity;neurology,true,true,24/7
+Central Hospital Benin,general_hospital,Akpakpava Road,Oredo,Edo,+2348065432100,6.3374,5.6150,malaria;typhoid;emergency;maternity,true,true,24/7
+Jos University Teaching Hospital,specialist_hospital,Tudun Wada,Jos North,Plateau,+2348087001234,9.9285,8.8921,malaria;typhoid;emergency;surgery;maternity,true,true,24/7
+Barkin Ladi General Hospital,general_hospital,Barkin Ladi Town,Barkin Ladi,Plateau,+2348076001234,9.5272,8.9215,malaria;typhoid;maternity,false,true,Mon-Fri 8am-4pm
+Maiduguri Teaching Hospital,specialist_hospital,Shehu Laminu Way,Jere,Borno,+2348033789012,11.8333,13.1500,malaria;typhoid;emergency;surgery;maternity,true,true,24/7
+Dikwa PHC,primary_health_center,Dikwa Town,Dikwa,Borno,+2348022789012,12.0264,13.9139,malaria;immunisation;maternity,false,true,Mon-Fri 8am-3pm

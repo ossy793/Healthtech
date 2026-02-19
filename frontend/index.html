@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="HealthBridge — AI-powered health guidance for rural communities in Nigeria">
+<meta name="theme-color" content="#0d5c3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>HealthBridge — Rural Health Assistant</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     PERSISTENT HEADER
+══════════════════════════════════════════════════════════ -->
+<header class="app-header" id="app-header">
+  <button class="header-back" id="back-btn" onclick="navigateBack()" aria-label="Go back">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <div class="header-brand">
+    <span class="header-leaf">🌿</span>
+    <span class="header-title">HealthBridge</span>
+  </div>
+  <button class="header-lang" id="lang-toggle" onclick="openLangModal()" aria-label="Change language">
+    <span id="lang-flag">🇳🇬</span>
+    <span id="lang-code">EN</span>
+  </button>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: HOME
+══════════════════════════════════════════════════════════ -->
+<div class="screen active" id="screen-home">
+  <div class="home-hero">
+    <div class="hero-badge" id="hero-badge">Good morning</div>
+    <h1 class="hero-headline">How are<br>you feeling?</h1>
+    <p class="hero-sub">Get free health guidance in your language — powered by AI, designed for rural Nigeria.</p>
+    <div class="hero-emergency">
+      <span class="blink-dot"></span>
+      <span>Emergency? Call <strong>112</strong> immediately</span>
+    </div>
+  </div>
+
+  <div class="home-body">
+    <!-- Quick search -->
+    <div class="quick-search-wrap">
+      <div class="quick-search">
+        <span class="qs-icon">🔍</span>
+        <input
+          type="text"
+          id="quick-input"
+          class="qs-input"
+          placeholder="Describe symptoms quickly..."
+          autocomplete="off"
+          enterkeyhint="go"
+          onkeydown="if(event.key==='Enter') quickAnalyze()"
+        />
+        <button class="qs-btn" onclick="quickAnalyze()">Go</button>
+      </div>
+    </div>
+
+    <!-- Action tiles -->
+    <h2 class="section-heading">What do you need?</h2>
+    <div class="tile-grid">
+      <button class="tile tile-green" onclick="startChecker()">
+        <span class="tile-icon">📋</span>
+        <strong>Check Symptoms</strong>
+        <span class="tile-sub">Step-by-step questions</span>
+      </button>
+      <button class="tile tile-amber" onclick="goTo('screen-voice')">
+        <span class="tile-icon">🎙️</span>
+        <strong>Voice Input</strong>
+        <span class="tile-sub">Speak your symptoms</span>
+      </button>
+      <button class="tile tile-blue" onclick="goTo('screen-map')">
+        <span class="tile-icon">🏥</span>
+        <strong>Find Clinics</strong>
+        <span class="tile-sub">Hospitals near you</span>
+      </button>
+      <button class="tile tile-purple" onclick="goTo('screen-info')">
+        <span class="tile-icon">📚</span>
+        <strong>Health Info</strong>
+        <span class="tile-sub">Malaria, Typhoid & more</span>
+      </button>
+    </div>
+
+    <!-- Alert card -->
+    <div class="alert-card">
+      <div class="alert-icon">⚠️</div>
+      <div>
+        <strong>This is guidance only</strong>
+        <p>HealthBridge does not replace a doctor. Always visit a qualified health worker for proper diagnosis and treatment.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: SYMPTOM CHECKER
+══════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-checker">
+  <div class="checker-top">
+    <div class="progress-row">
+      <span class="prog-label" id="prog-label">Step 1 of 7</span>
+      <span class="prog-pct" id="prog-pct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="checker-body" id="checker-body">
+    <!-- Questions rendered here by JS -->
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: VOICE INPUT
+══════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-voice">
+  <div class="voice-wrap">
+    <div class="voice-hero">
+      <h2>Speak Your Symptoms</h2>
+      <p>Press the button below and describe how you are feeling. Speak clearly.</p>
+    </div>
+
+    <div class="voice-select-wrap">
+      <label class="voice-label">Select your language:</label>
+      <select id="voice-lang" class="voice-select">
+        <option value="en-NG">English (Nigeria)</option>
+        <option value="yo-NG">Yorùbá</option>
+        <option value="ha">Hausa</option>
+        <option value="ig">Ìgbò</option>
+      </select>
+    </div>
+
+    <button class="voice-btn" id="voice-btn" onclick="toggleVoice()">
+      <span class="voice-icon">🎙️</span>
+    </button>
+    <p class="voice-status" id="voice-status">Tap to start recording</p>
+
+    <div class="voice-transcript-box">
+      <p class="transcript-label">What you said:</p>
+      <p class="transcript-text" id="transcript-text">Your words will appear here...</p>
+    </div>
+
+    <button class="btn-primary" id="voice-analyze-btn" onclick="submitVoice()">
+      🔍 Analyze My Symptoms
+    </button>
+
+    <p class="voice-note">
+      💡 No microphone? Use the <button class="link-btn" onclick="startChecker()">text questionnaire</button> instead.
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: LOADING (AI Analysis)
+══════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-loading">
+  <div class="loading-wrap">
+    <div class="loading-orb">
+      <div class="orb-ring ring1"></div>
+      <div class="orb-ring ring2"></div>
+      <div class="orb-ring ring3"></div>
+      <span class="orb-icon">🔬</span>
+    </div>
+    <h2 class="loading-title">Analyzing symptoms...</h2>
+    <p class="loading-sub">Please wait. Our AI is reviewing your information.</p>
+    <div class="loading-steps">
+      <div class="load-step" id="ls1">✓ Symptoms received</div>
+      <div class="load-step" id="ls2">🤖 AI analysis in progress</div>
+      <div class="load-step" id="ls3">🏥 Locating nearby facilities</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: RESULTS
+══════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-results">
+  <div class="severity-banner" id="severity-banner">
+    <div class="sev-icon" id="sev-icon">🟡</div>
+    <div class="sev-level" id="sev-level">MODERATE</div>
+    <p class="sev-desc" id="sev-desc">Your symptoms need medical attention within 24–48 hours.</p>
+  </div>
+
+  <div class="results-body">
+    <!-- Guidance -->
+    <div class="result-card">
+      <h3 class="rc-title">💬 Health Guidance</h3>
+      <div class="guidance-block" id="guidance-block">Loading...</div>
+      <button class="speak-btn" id="speak-btn" onclick="speakGuidance()">🔊 Read aloud</button>
+    </div>
+
+    <!-- Possible conditions -->
+    <div class="result-card">
+      <h3 class="rc-title">🔍 Possible Conditions</h3>
+      <p class="rc-note">Only a doctor can confirm a diagnosis.</p>
+      <div class="conditions-wrap" id="conditions-wrap"></div>
+    </div>
+
+    <!-- Actions -->
+    <div class="result-card">
+      <h3 class="rc-title">✅ What To Do Now</h3>
+      <ul class="action-list" id="action-list"></ul>
+    </div>
+
+    <!-- Warning signs -->
+    <div class="result-card">
+      <h3 class="rc-title">⚠️ Watch For These Signs</h3>
+      <p class="rc-note">Go to hospital immediately if any of these develop.</p>
+      <ul class="action-list warning-list" id="warning-list"></ul>
+    </div>
+
+    <!-- Nearby hospitals -->
+    <div class="result-card" id="hospital-result-card">
+      <h3 class="rc-title">🏥 Nearest Health Facilities</h3>
+      <div id="result-hospitals">
+        <button class="btn-secondary full-width" onclick="locateHospitals()">
+          📍 Find Hospitals Near Me
+        </button>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer-box" id="result-disclaimer"></div>
+
+    <!-- CTAs -->
+    <div class="result-ctas">
+      <button class="btn-primary" onclick="goTo('screen-map')">🗺️ View Map</button>
+      <button class="btn-secondary" onclick="startOver()">↩ Start Over</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: MAP
+══════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-map">
+  <div id="map-container">
+    <div id="map"></div>
+  </div>
+  <div class="map-panel">
+    <div class="map-panel-header">
+      <h3>Health Facilities Near You</h3>
+      <button class="locate-btn" onclick="locateUser()">📍 Locate Me</button>
+    </div>
+    <div id="map-hospital-list">
+      <p class="map-hint">Press "Locate Me" to find hospitals near your location.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: HEALTH INFO
+══════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-info">
+  <div class="info-wrap">
+    <h2 class="info-heading">Health Information</h2>
+    <p class="info-sub">Tap a disease to learn more</p>
+
+    <div class="disease-grid" id="disease-grid">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="disease-detail-box" id="disease-detail" style="display:none"></div>
+
+    <div class="prevention-card">
+      <h3>🛡️ General Prevention Tips</h3>
+      <ul>
+        <li>Sleep under a treated mosquito net every night</li>
+        <li>Drink only clean, boiled or treated water</li>
+        <li>Wash hands with soap before eating and after the toilet</li>
+        <li>Complete all prescribed medicines — do not stop early</li>
+        <li>Attend all antenatal visits if you are pregnant</li>
+        <li>Make sure children receive all their vaccines</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     BOTTOM NAV
+══════════════════════════════════════════════════════════ -->
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="nav-item active" id="nav-home" onclick="goHome()">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Home</span>
+  </button>
+  <button class="nav-item" id="nav-check" onclick="startChecker()">
+    <span class="nav-icon">❤️</span>
+    <span class="nav-label">Check</span>
+  </button>
+  <button class="nav-item" id="nav-map" onclick="goTo('screen-map')">
+    <span class="nav-icon">🗺️</span>
+    <span class="nav-label">Map</span>
+  </button>
+  <button class="nav-item" id="nav-info" onclick="goTo('screen-info')">
+    <span class="nav-icon">📚</span>
+    <span class="nav-label">Info</span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     LANGUAGE MODAL
+══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="lang-modal" onclick="closeLangModal(event)">
+  <div class="modal-sheet">
+    <div class="modal-pull"></div>
+    <h2 class="modal-title">Choose Language</h2>
+    <div class="lang-list">
+      <button class="lang-item selected" onclick="setLang('english','EN','🇳🇬',this)">
+        <span class="lang-flag">🇳🇬</span>
+        <div><strong>English</strong><small>Standard English</small></div>
+      </button>
+      <button class="lang-item" onclick="setLang('yoruba','YO','🇳🇬',this)">
+        <span class="lang-flag">🇳🇬</span>
+        <div><strong>Yorùbá</strong><small>Ẹ káàbọ̀ — Welcome</small></div>
+      </button>
+      <button class="lang-item" onclick="setLang('hausa','HA','🇳🇬',this)">
+        <span class="lang-flag">🇳🇬</span>
+        <div><strong>Hausa</strong><small>Sannu — Hello</small></div>
+      </button>
+      <button class="lang-item" onclick="setLang('igbo','IG','🇳🇬',this)">
+        <span class="lang-flag">🇳🇬</span>
+        <div><strong>Ìgbò</strong><small>Nnọọ — Welcome</small></div>
+      </button>
+      <button class="lang-item" onclick="setLang('pidgin','PID','🇳🇬',this)">
+        <span class="lang-flag">🇳🇬</span>
+        <div><strong>Pidgin English</strong><small>How you dey? — How are you?</small></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
